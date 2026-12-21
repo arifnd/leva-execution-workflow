@@ -1,0 +1,12 @@
+{
+  "skills": [
+    {
+      "name": "leva-workflow",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "references/example-task.md"
+      ]
+    }
+  ]
+}

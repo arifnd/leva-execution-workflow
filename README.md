@@ -8,6 +8,122 @@ LEVA is not a framework, an autonomous agent system, or a specification standard
 
 Rather than attempting to replace developer workflows with rigid automation, LEVA focuses on creating a simple, easy-to-learn execution structure that supports a variety of working styles with AI tools.
 
+## Table of Contents
+
+- [Install as an Agent Skill](#install-as-an-agent-skill)
+  - [Global install (all projects)](#global-install-all-projects)
+  - [Project install (shared with contributors)](#project-install-shared-with-contributors)
+  - [Shared directory](#shared-directory)
+  - [HTTP catalog (remote distribution)](#http-catalog-remote-distribution)
+  - [Usage](#usage)
+- [Why LEVA Exists](#why-leva-exists)
+  - [Core Idea](#core-idea)
+  - [Key Principle](#key-principle)
+  - [Workflow Overview](#workflow-overview)
+  - [Core Stages](#core-stages)
+  - [State Model](#state-model)
+  - [Workflow Evolution](#workflow-evolution)
+  - [Example Use Case](#example-use-case)
+  - [Reconciliation](#reconciliation)
+  - [When LEVA Works Well](#when-leva-works-well)
+  - [When LEVA Is Less Suitable](#when-leva-is-less-suitable)
+  - [Relationship to Spec-Driven Development](#relationship-to-spec-driven-development)
+  - [Philosophy](#philosophy)
+  - [License](#license)
+
+## Install as an Agent Skill
+
+The workflow is packaged as a portable [Agent Skill](https://opencode.ai/docs/skills/) so AI coding agents can load the full LEVA rules on demand.
+
+> **Note:** The Agent Skill is only a static packaging of LEVA's rules for agents. It is not LEVA itself and does not make the workflow dynamic, autonomous, or tool-specific. The LEVA concept remains a lightweight, tool-agnostic workflow between humans and LLMs. You can use LEVA without installing the skill.
+
+```text
+skills/
+├── index.json                     # HTTP catalog for remote distribution
+└── leva-workflow/
+    ├── SKILL.md                   # Skill instructions (ID: leva-workflow)
+    └── references/
+        └── example-task.md        # Filled task file example
+```
+
+Works with any agent that reads `SKILL.md` skills: OpenCode, Claude Code, and other tools that scan `.opencode/skills`, `.claude/skills`, or `.agents/skills`.
+
+### Global install (all projects)
+
+```sh
+git clone https://github.com/arifnd/leva-execution-workflow.git
+mkdir -p ~/.config/opencode/skills
+cp -R leva-execution-workflow/skills/leva-workflow ~/.config/opencode/skills/
+```
+
+For Claude Code or other compatible agents, copy the same folder to `~/.claude/skills/` or `~/.agents/skills/`.
+
+### Project install (shared with contributors)
+
+Commit the skill into the repository so every agent session picks it up automatically:
+
+```sh
+mkdir -p .opencode/skills
+cp -R /path/to/leva-execution-workflow/skills/leva-workflow .opencode/skills/
+```
+
+### Shared directory
+
+Keep one copy on disk (for example a team repo or synced folder) and register it in `opencode.json` / `opencode.jsonc`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["~/shared/opencode-skills"]
+}
+```
+
+The directory must contain `leva-workflow/SKILL.md`. Relative paths resolve from the active working directory; `~/` and absolute paths also work. Entries are merged across configs.
+
+### HTTP catalog (remote distribution)
+
+Host this repository (or just the `skills/` directory) on any static host, then add the catalog base URL:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://example.com/opencode/skills/"]
+}
+```
+
+OpenCode fetches `<base-url>/index.json` and downloads each file from `<base-url>/leva-workflow/<file>`. Bump `version` in `skills/index.json` whenever skill files change so clients refresh their cache.
+
+This repository publishes `skills/` to GitHub Pages automatically on every change via [`.github/workflows/pages.yml`](.github/workflows/pages.yml). One-time setup by a repository admin: open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://arifnd.github.io/leva-execution-workflow/"]
+}
+```
+
+The raw GitHub URL works as a fallback with no hosting setup:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://raw.githubusercontent.com/arifnd/leva-execution-workflow/main/skills/"]
+}
+```
+
+### Usage
+
+Once installed, the agent advertises the skill automatically and loads it when relevant, or you can reference it explicitly:
+
+```text
+@leva-workflow create tasks from this spec
+@leva-workflow do task 1
+@leva-workflow mark task 1 done
+@leva-workflow adjust task 2: use the existing auth middleware
+```
+
+Common requests: "create a plan/tasks", "do task 3", "do phase 1", "do tasks 4 and 5 in parallel", "mark task 1 done", "adjust task 2". The skill writes and maintains `tasks/index.md` and `tasks/task-{id}.md` at the project root; see [`skills/leva-workflow/SKILL.md`](skills/leva-workflow/SKILL.md) for the full rules and [`example-task.md`](skills/leva-workflow/references/example-task.md) for a filled task.
+
 # Why LEVA Exists
 
 As LLMs become increasingly integrated into software development workflows, many developers encounter recurring problems with long-running AI-assisted tasks:
