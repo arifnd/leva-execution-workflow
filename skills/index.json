@@ -2,10 +2,11 @@
   "skills": [
     {
       "name": "leva-workflow",
-      "version": "1",
+      "version": "2",
       "files": [
         "SKILL.md",
-        "references/example-task.md"
+        "references/example-task.md",
+        "references/example-superseded-task.md"
       ]
     }
   ]

@@ -43,7 +43,8 @@ skills/
 └── leva-workflow/
     ├── SKILL.md                   # Skill instructions (ID: leva-workflow)
     └── references/
-        └── example-task.md        # Filled task file example
+        ├── example-task.md        # Filled task file example
+        └── example-superseded-task.md  # Superseded task example
 ```
 
 Works with any agent that reads `SKILL.md` skills: OpenCode, Claude Code, and other tools that scan `.opencode/skills`, `.claude/skills`, or `.agents/skills`.
@@ -120,9 +121,10 @@ Once installed, the agent advertises the skill automatically and loads it when r
 @leva-workflow do task 1
 @leva-workflow mark task 1 done
 @leva-workflow adjust task 2: use the existing auth middleware
+@leva-workflow supersede task 10 with task 19
 ```
 
-Common requests: "create a plan/tasks", "do task 3", "do phase 1", "do tasks 4 and 5 in parallel", "mark task 1 done", "adjust task 2". The skill writes and maintains `tasks/index.md` and `tasks/task-{id}.md` at the project root; see [`skills/leva-workflow/SKILL.md`](skills/leva-workflow/SKILL.md) for the full rules and [`example-task.md`](skills/leva-workflow/references/example-task.md) for a filled task.
+Common requests: "create a plan/tasks", "do task 3", "do phase 1", "do tasks 4 and 5 in parallel", "mark task 1 done", "adjust task 2", "supersede task 10 with task 19". The skill writes and maintains `tasks/index.md`, `tasks/task-{id}.md`, `tasks/done/`, and `tasks/superseded/` at the project root; see [`skills/leva-workflow/SKILL.md`](skills/leva-workflow/SKILL.md) for the full rules, [`example-task.md`](skills/leva-workflow/references/example-task.md) for a filled task, and [`example-superseded-task.md`](skills/leva-workflow/references/example-superseded-task.md) for a superseded task.
 
 # Why LEVA Exists
 

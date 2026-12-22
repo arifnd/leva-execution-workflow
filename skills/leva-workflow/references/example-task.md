@@ -1,10 +1,11 @@
-# T003 — Add bookmark CRUD API
+# T003: Add bookmark CRUD API
 
-- **Phase:** 2 — Core features · **Area:** api
-- **Status:** review · **Priority:** high
-- **Depends on:** T002 · **Blocks:** T004
-- **Parallel with:** —
-- **Spec:** [PRD §3: Bookmarks API](../docs/prd.md#bookmarks-api)
+| Field | Value | Field | Value |
+| --- | --- | --- | --- |
+| **Phase** | 2 - Core features | **Area** | api |
+| **Status** | review | **Priority** | high |
+| **Depends on** | T002 | **Blocks** | T004 |
+| **Parallel with** | - | **Spec** | [PRD §3: Bookmarks API](../docs/prd.md#bookmarks-api) |
 
 ## Goal
 
@@ -55,9 +56,9 @@ npm test -- tests/api/bookmarks.test.ts
 
 ## Manual validation
 
-- [ ] Run `npm run dev`, then `curl -X POST localhost:3000/api/bookmarks -H 'content-type: application/json' -d '{"title":"OpenCode","url":"https://opencode.ai"}'` — returns `201` with the new bookmark.
-- [ ] Open `http://localhost:3000/api/bookmarks` — the new bookmark appears in the list.
-- [ ] Send a `POST` with `"url":"not-a-url"` — returns `400` with an error message.
+- [ ] Run `npm run dev`, then `curl -X POST localhost:3000/api/bookmarks -H 'content-type: application/json' -d '{"title":"OpenCode","url":"https://opencode.ai"}'`; returns `201` with the new bookmark.
+- [ ] Open `http://localhost:3000/api/bookmarks`; the new bookmark appears in the list.
+- [ ] Send a `POST` with `"url":"not-a-url"`; returns `400` with an error message.
 
 ## Notes
 
