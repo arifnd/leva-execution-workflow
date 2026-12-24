@@ -58,7 +58,7 @@ npm test -- tests/api/bookmarks.test.ts
 
 - [ ] Run `npm run dev`, then `curl -X POST localhost:3000/api/bookmarks -H 'content-type: application/json' -d '{"title":"OpenCode","url":"https://opencode.ai"}'`; returns `201` with the new bookmark.
 - [ ] Open `http://localhost:3000/api/bookmarks`; the new bookmark appears in the list.
-- [ ] Send a `POST` with `"url":"not-a-url"`; returns `400` with an error message.
+- Send a `POST` with `"url":"not-a-url"`; returns `400` with an error message (converted to unit/integration test coverage in `tests/api/bookmarks.test.ts`; automated, no manual checkbox).
 
 ## Notes
 
@@ -68,5 +68,6 @@ npm test -- tests/api/bookmarks.test.ts
 ## Outcome
 
 - Created the bookmark API routes, validation schemas, and 9 tests; `npm test -- tests/api/bookmarks.test.ts` passes.
+- The invalid-URL `Manual validation` item was converted to automated coverage in `tests/api/bookmarks.test.ts` and passes; it stays a plain list item without a checkbox.
 - `Files` matched the plan; `lib/db.ts` gained typed query helpers.
-- Pending: human manual validation (curl checks above); no blockers.
+- Pending: human manual validation for the remaining checkbox items (curl checks above); no blockers. Task stays in `review` with trailing ` *` in the index.

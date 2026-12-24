@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "leva-workflow",
-      "version": "2",
+      "version": "3",
       "files": [
         "SKILL.md",
         "references/example-task.md",
